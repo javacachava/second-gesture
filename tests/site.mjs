@@ -321,11 +321,17 @@ for(const [name,engine,opts] of [['Firefox',firefox,{}],['WebKit',webkit,process
  const browser=await engine.launch(opts);
  try{
   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),p=await c.newPage();
-  await p.goto(base);await p.locator('.plate[data-state="model"]').waitFor({timeout:40000});
+  await p.goto(base);
+  // A headless engine on a machine without a GPU (a CI runner) can have no WebGL at all. With WebGL the page must reach the 3D model; without it, its documented 2D fallback. Either way this block checks the manual controls.
+  await p.locator('.plate:not([data-state="loading"])').waitFor({timeout:40000});
+  const webgl=await p.evaluate(()=>Boolean(document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl')));
+  const render=webgl?'model':'fallback2d';
+  assert.equal(await p.locator('.plate').getAttribute('data-state'),render,`${name}: WebGL is ${webgl?'':'not '}available, so the plate must be "${render}"`);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await p.locator('#smile').fill('80');assert.equal(await p.locator('#smile').inputValue(),'80');
-  await p.getByRole('radio',{name:'Kiba'}).check();await showing(p,'Kiba');
+  await p.getByRole('radio',{name:'Kiba'}).check();
+  await p.locator('.plate-name').filter({hasText:'Kiba'}).waitFor({timeout:30000});await p.locator(`.plate[data-state="${render}"]`).waitFor({timeout:30000});
   await p.getByRole('button',{name:'EN: Read in English'}).click();assert.equal(await p.evaluate(()=>document.documentElement.lang),'en');await p.getByRole('button',{name:'Start camera'}).waitFor();
-  await c.close();console.log(`PASS ${name}: responsive manual controls, character picker and English`);
+  await c.close();console.log(`PASS ${name}: responsive manual controls, character picker and English (${webgl?'3D model':'2D fallback, no WebGL in this engine'})`);
  }finally{await browser.close()}
 }

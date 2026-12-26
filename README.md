@@ -51,7 +51,7 @@ El repositorio contiene el prototipo funcional, cuya inferencia se ejecuta **por
 | Activos pesados | Servidos del mismo origen: WASM, modelos `.task` y personajes `.vrm` | Igual, con nombres versionados y caché larga ([ADR 0006](docs/adr/0006-activos-pesados-y-alojamiento-estatico.md)) |
 | Servidor y datos | Ninguno; nada se guarda en el dispositivo | Ninguno; preferencias locales opcionales y versionadas |
 | Seguridad de despliegue | Política de contenido mínima por `<meta>` | Cabeceras HTTP en el alojamiento estático |
-| Pruebas | Dominio y Playwright con axe en Chromium, Firefox y WebKit | Además, medición de rendimiento y pruebas en dispositivos y con personas reales |
+| Pruebas | Dominio y Playwright con axe en Chromium; controles, selector e idioma en Firefox y WebKit (modelo 3D donde hay WebGL, respaldo 2D donde no) | Además, medición de rendimiento y pruebas en dispositivos y con personas reales |
 
 ## Empezar
 

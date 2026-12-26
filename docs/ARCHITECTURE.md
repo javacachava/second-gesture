@@ -359,7 +359,7 @@ erDiagram
 | Accesibilidad | La interfaz se usa con teclado y se anuncian los estados | axe en tres navegadores; revisión con lector de pantalla pendiente |
 | Rendimiento | La escena sigue siendo fluida en un equipo de gama media | Medición declarada, pendiente (fase 3 de la [hoja de ruta](ROADMAP.md)) |
 | Eficiencia de carga | Sin cámara no se descargan los modelos de seguimiento | Garantizado por el código (el módulo de seguimiento se importa solo tras el clic); sin una prueba automática específica todavía |
-| Portabilidad | Funciona en Chromium, Firefox y WebKit | Pruebas en los tres; WebKit se ejecuta en CI |
+| Portabilidad | Funciona en Chromium, Firefox y WebKit | Pruebas en los tres; WebKit se ejecuta en CI. Firefox y WebKit verifican controles, selector de personajes e idioma, y exigen el modelo 3D solo si el motor ofrece WebGL; en caso contrario exigen el respaldo 2D |
 
 ## 11. Riesgos y deuda técnica
 
@@ -373,6 +373,7 @@ erDiagram
 | El repositorio pesa unos 55 MB por los binarios | Clonado más lento; cada actualización de MediaPipe añade unos 33 MB al historial | Actualizar con poca frecuencia; no se justifica Git LFS con el mayor archivo en unos 11 MB |
 | El modelo de pose lite no cubre varias personas, más de 4 m ni una cabeza fuera de plano | Brazos incorrectos en esos casos | Documentado como límite; los gestos manuales son la alternativa |
 | WebKit no se ejecuta en el equipo de desarrollo (falta una biblioteca del sistema) | Un fallo de WebKit se vería solo en CI | CI ejecuta los tres navegadores |
+| Firefox y WebKit pueden carecer de WebGL en un ejecutor de CI sin GPU | El modelo 3D no se verifica en esos motores durante la integración continua | La prueba exige el modelo si hay WebGL y el respaldo 2D si no, e indica cuál comprobó; el modelo 3D se verifica en Chromium con WebGL por software |
 
 ## 12. Glosario
 
