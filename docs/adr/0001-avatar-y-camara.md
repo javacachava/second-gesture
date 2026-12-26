@@ -1,0 +1,3 @@
+# ADR 0001 · personaje local y cámara optativa
+
+**Contexto:** explorar expresión sin presentar al personaje como una persona ni transmitir datos faciales. **Decisión:** Polybot CC0 local con Three.js/VRM, controles manuales, respaldo 3D/2D y cámara apagada por defecto con seguimiento de MediaPipe en worker local. **Consecuencias:** los controles son utilizables sin cámara y se libera el stream en cancelación, cierre, cambio de idioma y ocultación. Se descargan recursos locales relativamente grandes al activar seguimiento; se necesitan WebGL para la escena 3D y un contexto seguro para la cámara. Falta prueba de hardware físico y revisión de avisos de MediaPipe antes de distribuir.

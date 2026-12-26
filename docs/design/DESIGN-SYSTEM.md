@@ -1,0 +1,31 @@
+# Sistema visual — Second Gesture
+
+Se respeta la propuesta `#342453`, `#DDD2F4`, `#9279BD` y `#F5F0FB`. Space Grotesk se aloja localmente con licencia SIL OFL en `assets/`. El logo original se conserva; isotipo, favicon y versiones monocromáticas son derivados del SVG suministrado.
+
+El estudio utiliza una escena lavanda, retícula, controles con valores visibles, presets y un personaje geométrico original. Los rangos son controles nativos con etiquetas y foco; el diseño se adapta a móvil y respeta movimiento reducido. La investigación de VRoid figura en `../../INVESTIGACION-FASE-01.md`; no se usó su código ni sus activos.
+
+## Revisión visual · 1 diciembre 2026
+
+Se refinó el personaje abstracto procedural, iluminación y escenario. Los controles manuales siguen ajustando expresión y orientación; el personaje no representa a una persona real. [VRM: expresiones](https://vrm.dev/en/univrm/blendshape/univrm_blendshape/) y [W3C: alternativa a gestos](https://www.w3.org/WAI/WCAG21/Understanding/motion-actuation.html) sirven de referencia para nombrar controles, sin afirmar seguimiento facial.
+
+El personaje principal ahora es Polybot, de Polygonal Mind (CC0), mostrado con una presentación de color adaptada. El archivo original y créditos están en `assets/POLYBOT-ATTRIBUTION.md`; el anterior personaje procedural queda como respaldo, y el SVG como alternativa sin WebGL. Ninguno representa a Oliver.
+
+La intensidad actúa sobre boca y ojos; el retrato opcional añade un marco y fondo propios. La implementación usa [`toBlob()`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) para preparar la descarga. La cámara y la calibración son opcionales, con estado visible y controles manuales como alternativa; el modo local no almacena ni transmite imágenes.
+
+## Estudio de herramienta · 24 diciembre 2026
+
+La aplicación publicada (`app-vite/`) se rediseñó como una herramienta de trabajo y deja de usar la paleta lavanda de la propuesta original, que sigue en el prototipo estático (`index.html`, `review.css`). Ahora el escenario es oscuro (`#0F1A1B`, base `#162427`) con luz de borde coral (`#F2634B`) y el modelo Polybot en sus colores propios (menta y grafito), sin el filtro de color que lo teñía de lavanda. El panel de controles es claro (`#EEF2EF`) y cada canal tiene su color y su lectura numérica: boca `#E8573F`, ojos `#1F9E86`, giro `#D99A1F`, inclinación `#4A78D4` e intensidad `#55645F`. El color nunca es el único indicador: cada canal lleva nombre y valor.
+
+La tipografía es Archivo para la interfaz y Geist Mono para los valores numéricos, ambas variables, alojadas en `public/assets/` bajo SIL OFL 1.1 (`FONTS-LICENSE.txt`); Space Grotesk ya no se usa. Se retiraron la portada explicativa, el aviso y el cierre: la primera pantalla es el estudio, con el personaje a la izquierda y los controles a la derecha (apilados bajo 1000 px). Los presets muestran un pictograma de la expresión y el cambio entre ellos se anima 280 ms, salvo con movimiento reducido. El contraste de todos los pares de texto se calculó y es de al menos 4,5:1. El retrato PNG usa el mismo fondo oscuro y la misma luz de borde.
+
+## Seis personajes y selector · 24 diciembre 2026
+
+Esta sección sustituye el esquema de color de la anterior (panel claro, coral y menta fijos). La interfaz es ahora un grafito neutro de una sola escala de elevación (`#0D0F11` fondo, `#14171A` superficie, `#1C2024` y `#262B30` elementos elevados, texto `#ECEFF1`, texto secundario `#9AA5AC`) y el color lo aporta el personaje elegido: cada uno define un acento (`--tint`, registrado con `@property` para que se deslice al cambiar) que tiñe el resplandor del fondo, la luz de borde, el aro del selector, el chip activo, el foco y el punto de estado. Los canales de los controles conservan su color propio (boca `#FF7A63`, ojos `#37D4B6`, giro `#F2B53D`, inclinación `#74A2FF`, intensidad `#AEB8BE`) y siempre llevan nombre y valor, de modo que el color no es el único indicador.
+
+Estructura: a la izquierda un selector de seis personajes con miniatura y nombre (96 px; bajo 1000 px pasa a una tira horizontal sobre el escenario y los nombres quedan solo para lectores de pantalla); en el centro el escenario con una placa (nombre y tipo del personaje), una barra de acciones (Demostración, Restablecer, Retrato PNG; solo iconos bajo 640 px) y, debajo, los presets con pictograma; a la derecha el inspector oscuro con Expresión, Orientación y Cámara. El selector son botones de opción nativos, así que las flechas del teclado cambian de personaje sin código adicional. La parte baja del escenario se desvanece con una máscara y, mientras carga un modelo, una miniatura difuminada ocupa su lugar.
+
+Encuadre: cada modelo se escala para que la distancia del hueso de la cabeza a la coronilla sea la misma y la cabeza quede en el mismo punto; solo la polilla y Vladi llevan un ajuste propio (`zoom` y `lift` en `src/characters.ts`) porque la medida automática los dejaba demasiado grandes. Los brazos, que los modelos traen en T, se bajan con un giro medido sobre el modelo cargado, no con un valor fijo, porque cada rig usa un signo distinto. El movimiento en reposo (respiración y leve balanceo de cabeza) solo corre con la pestaña visible, el escenario en pantalla y sin preferencia de movimiento reducido. Las miniaturas del selector son capturas de este mismo proyecto recortadas a la cabeza. Cyberpal lleva un visor que oculta sus ojos, por lo que su control de cierre de ojos aparece desactivado con una nota.
+
+## Brazos · 24 diciembre 2026
+
+El inspector gana un grupo «Brazos» entre la orientación y la cámara: tres botones iguales en una sola fila (Reposo, Saludo y Celebrar, con pictograma Lucide de 18 px) que usan el mismo estilo y el acento del personaje que los presets, y una nota de una línea. En el grupo de la cámara aparece la casilla «Seguir también mis brazos» (activa por defecto) con una nota de estado que dice cuánto descarga, si se ven los brazos y qué hacer cuando no, y que se anuncia como región de estado. Con los brazos en alto la cámara del escenario se aleja para mantener las manos en cuadro; con movimiento reducido las poses se aplican sin transición. El encuadre de reposo no cambia.

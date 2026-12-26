@@ -1,0 +1,67 @@
+{
+  "name": "second-gesture-demo",
+  "version": "0.1.0",
+  "description": "Prototipo de estudio de avatar que sigue el rostro y los brazos con la cámara, con inferencia 100 % local en el navegador, sin servidor y sin enviar imágenes.",
+  "homepage": "https://oliverascencio.com/demos/second-gesture/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javacachava/second-gesture.git"
+  },
+  "bugs": {
+    "url": "https://github.com/javacachava/second-gesture/issues"
+  },
+  "author": "Oliver Ascencio",
+  "license": "UNLICENSED",
+  "keywords": [
+    "computer-vision",
+    "mediapipe",
+    "face-tracking",
+    "pose-estimation",
+    "webcam",
+    "avatar",
+    "vrm",
+    "three-js",
+    "react-three-fiber",
+    "privacy-by-design",
+    "react",
+    "typescript",
+    "vite",
+    "zod",
+    "playwright",
+    "prototype",
+    "portfolio"
+  ],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4334",
+    "preview": "vite preview --host 127.0.0.1 --port 4335",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node tests/domain.mjs && node tests/site.mjs"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "3.6.1",
+    "@react-three/fiber": "9.8.2",
+    "lucide-react": "1.85.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
+  }
+}
