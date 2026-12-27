@@ -114,6 +114,6 @@ docs/                 Arquitectura, hoja de ruta, ADR, especificación, QA, dise
 
 ## Licencia y créditos
 
-El código no tiene licencia de reutilización por ahora; se publica para su revisión. Los seis personajes son de la serie 100Avatars del registro Open Source Avatars (CC0 1.0), con procedencia y huellas SHA-256 en [CREDITS.md](public/assets/models/CREDITS.md). MediaPipe Tasks Vision y sus modelos son Apache 2.0; Archivo y Geist Mono, SIL OFL; Three.js, React y Zod, MIT; Lucide, ISC. El detalle está en [docs/licenses.md](docs/licenses.md).
+El código y los textos propios se publican bajo licencia MIT (véase [LICENSE](LICENSE)). Los seis personajes son de la serie 100Avatars del registro Open Source Avatars (CC0 1.0), con procedencia y huellas SHA-256 en [CREDITS.md](public/assets/models/CREDITS.md). MediaPipe Tasks Vision y sus modelos son Apache 2.0; Archivo y Geist Mono, SIL OFL; Three.js, React y Zod, MIT; Lucide, ISC. El detalle está en [docs/licenses.md](docs/licenses.md).
 
 Autoría: Oliver Ascencio · [oliverascencio.com](https://oliverascencio.com)

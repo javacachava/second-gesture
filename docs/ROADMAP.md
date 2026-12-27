@@ -65,7 +65,7 @@ Second Gesture no necesita servidor para llegar a producción: el producto final
 | Qué dispositivos se declaran para la medición | Autoría | Antes de la fase 3 |
 | Si el delegado GPU mejora el rendimiento sin inestabilidad en los dispositivos declarados | Medición | Fase 3 |
 | Alojamiento definitivo y si la demostración se incrusta en un marco de otra página | Autoría | Fase 1 |
-| Licencia de reutilización del código | Autoría | Antes de promover el repositorio |
+| Licencia de reutilización del código | Autoría | Resuelto el 27 de diciembre de 2026: licencia MIT (archivo `LICENSE`) |
 | Si se modelan personajes propios, con qué licencia y quién los autoriza | Autoría | Fase 6 |
 | Si hace falta consentimiento por escrito para las pruebas de la fase 4 y cómo se conserva | Autoría | Antes de la fase 4 |
 
